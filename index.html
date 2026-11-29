@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECONOMY ADVENTURE</title>
+<style>
+:root{--green:#287c50;--light:#e5f5df;--ink:#263b2e;--gold:#f2bd52}
+*{box-sizing:border-box}body{margin:0;background:#f1f5ec;color:var(--ink);font-family:system-ui,Arial,sans-serif}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:800;background:var(--green);color:white}
+button:disabled{opacity:.4;cursor:not-allowed}.wrap{max-width:1000px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(20px,4vw,30px);margin:0}.muted{color:#63766a;font-size:13px}
+.stats{display:flex;gap:8px}.pill{background:white;padding:9px 13px;border-radius:12px;font-weight:800;box-shadow:0 2px 8px #243b2510}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tab{background:#dce8d9;color:#36513c;font-size:12px}.tab.active{background:var(--green);color:white}
+.panel{background:white;border:1px solid #dce7d9;border-radius:15px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #263b2e0a}
+.world{height:290px;position:relative;overflow:hidden;border-radius:14px;border:2px solid #8cbd83;background:linear-gradient(#8ed8f0 0 58%,#bde5a4 58% 72%,#6eae61 72%);margin:10px 0}
+.sun{position:absolute;right:8%;top:8%;width:48px;height:48px;border-radius:50%;background:#ffe078;box-shadow:0 0 28px #fff1a4}
+.cloud{position:absolute;top:14%;left:12%;font-size:32px;animation:cloud 13s linear infinite}@keyframes cloud{to{transform:translateX(450px)}}
+.world .building{position:absolute;bottom:27%;font-size:clamp(27px,5vw,48px);text-align:center;filter:drop-shadow(2px 3px 2px #5555)}
+.world small{display:block;font-size:10px;background:#fffde4;border-radius:6px;padding:3px;color:#405b43;font-weight:900}
+.player{position:absolute;bottom:27%;left:10%;font-size:38px;z-index:3;transition:left .14s,bottom .14s}
+.world-caption{position:absolute;bottom:7px;width:100%;text-align:center;color:#fff;font-size:12px;font-weight:900;text-shadow:1px 2px #356b36}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.item{background:#f5f8f1;color:#263b2e;border:2px solid #dce7d9;padding:12px 7px;border-radius:11px;text-align:center;font-size:13px}
+.item.selected{border-color:#29945a;background:#e1f6e5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.drop{border:2px dashed #60a879;background:#eaf8e9;border-radius:12px;padding:16px;text-align:center;margin:12px 0;font-size:13px}
+.log{background:#edf3e9;border-radius:10px;padding:11px;font-size:13px;min-height:42px;margin:10px 0}
+.meter{height:9px;background:#e5ebdf;border-radius:20px;overflow:hidden}.meter span{display:block;height:100%;background:#48a96a;width:0;transition:width .3s}
+.hidden{display:none!important}.big{font-size:48px}.center{text-align:center}
+input[type=range]{width:100%;accent-color:var(--green)}
+kbd{background:#eef1e9;border:1px solid #ccd7c9;border-radius:5px;padding:2px 5px}
+@media(max-width:560px){.wrap{padding:10px}.world{height:230px}.panel{padding:12px}.grid{gap:6px}.item{font-size:12px;padding:9px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><div class="muted">SIMULASI PEMBELAJARAN EKONOMI SMA</div><h1>🌎 ECONOMY ADVENTURE</h1><div class="muted">Bangun Bisnis dan Kelola Ekonomi!</div></div><div class="stats"><div class="pill">💰 <span id="money">500</span></div><div class="pill">⭐ <span id="score">0</span></div></div></header>
+<nav class="tabs" id="tabs"><span class="tab active">🏡 Awal</span><span class="tab">🌾 Produksi</span><span class="tab">🚚 Distribusi</span><span class="tab">🛒 Konsumsi</span><span class="tab">🏆 Final</span></nav>
+
+<section id="start" class="panel">
+ <div class="world"><div class="sun"></div><div class="cloud">☁️</div>
+  <div class="building" style="left:6%">🌾<small>PERTANIAN</small></div><div class="building" style="left:32%">🏭<small>PABRIK</small></div><div class="building" style="left:59%">🏪<small>PASAR</small></div><div class="building" style="left:83%">🚚<small>KURIR</small></div><div class="world-caption">SELAMAT DATANG DI DESA EKONOMI!</div></div>
+ <div class="center"><h2>Pilih karakter petualanganmu</h2><p class="muted">Jalankan usaha, kirim barang, dan belanja dengan bijak.</p></div>
+ <div class="grid"><button class="item selected char" data-char="🧑‍🌾"><span class="big">🧑‍🌾</span><br>Petani</button><button class="item char" data-char="🧑‍💼"><span class="big">🧑‍💼</span><br>Pengusaha</button><button class="item char" data-char="👩‍🍳"><span class="big">👩‍🍳</span><br>Koki</button></div>
+ <button style="width:100%;margin-top:14px" id="begin">▶ MULAI PETUALANGAN</button>
+ <p class="muted center">Gerakkan karakter dengan tombol arah atau tombol WASD pada keyboard.</p>
+</section>
+
+<section id="game" class="hidden">
+ <div class="world" id="scene"><div class="sun"></div><div class="cloud">☁️</div><div id="objects"></div><div class="player" id="avatar">🧑‍🌾</div><div class="world-caption" id="worldCaption">DESA EKONOMI</div></div>
+ <div class="between"><b id="mission">MISI 1: MENJADI PRODUSEN</b><span class="muted" id="stage">Tahap 1/4</span></div><div class="meter"><span id="bar"></span></div>
+ <div class="panel"><b id="npc">👨‍🌾 Pak Tani</b><p id="dialog" class="muted">Mari mulai membangun usaha makanan!</p></div>
+ <div class="grid two"><div class="panel"><b>🎒 INVENTARIS</b><div id="inventory" class="muted">Belum ada barang.</div></div><div class="panel"><b>📊 STATUS</b><div id="status" class="muted">Modal Rp500</div></div></div>
+ <div class="panel"><b>🎯 Aktivitas Misi</b><div id="activity"></div></div>
+ <div class="panel"><b>🎮 Kontrol Karakter</b><div class="grid" style="max-width:230px;margin:10px auto"><span></span><button class="item move" data-dir="up">⬆️</button><span></span><button class="item move" data-dir="left">⬅️</button><button class="item move" data-dir="down">⬇️</button><button class="item move" data-dir="right">➡️</button></div><p class="muted center">Dekati objek di lingkungan untuk berinteraksi. <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></p></div>
+ <div class="log" id="feedback" aria-live="polite">Petualangan dimulai!</div>
+</section>
+
+<section id="ending" class="panel hidden center"><div class="big">🏆</div><h2>Petualangan Selesai!</h2><p id="endmsg">Kamu telah menyelesaikan rangkaian kegiatan ekonomi.</p><div class="grid two"><div class="item">SKOR AKHIR<h2 id="endscore">0</h2></div><div class="item">SISA UANG<h2 id="endmoney">Rp0</h2></div><div class="item">PRODUK DIBUAT<h2 id="endproducts">0</h2></div><div class="item">PRODUK TERJUAL<h2 id="endsold">0</h2></div></div><div class="panel" style="text-align:left"><b>📚 Yang sudah kamu pelajari</b><p>🌾 <b>Produksi:</b> Mengolah faktor produksi menjadi barang.</p><p>🚚 <b>Distribusi:</b> Menyalurkan barang dari produsen kepada konsumen.</p><p>🛒 <b>Konsumsi:</b> Menggunakan barang atau jasa untuk memenuhi kebutuhan.</p></div><button id="restart">🔄 MAIN LAGI</button></section>
+<footer class="muted center">ECONOMY ADVENTURE • Media Pembelajaran Ekonomi SMA</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let s={money:500,score:0,char:'🧑‍🌾',x:10,y:0,stage:0,raw:{tepung:0,gula:0,telur:0},products:0,shipped:0,sold:0,made:false,delivered:false,paid:false};
+const fmt=n=>'Rp'+n.toLocaleString('id-ID');
+function update(){ $('money').textContent=s.money.toLocaleString('id-ID');$('score').textContent=s.score;$('inventory').innerHTML=`🌾 Tepung: ${s.raw.tepung}<br>🍬 Gula: ${s.raw.gula}<br>🥚 Telur: ${s.raw.telur}<br>🍞 Produk: ${s.products}<br>📦 Terkirim: ${s.shipped}`;$('status').innerHTML=`Modal: ${fmt(s.money)}<br>Produk dibuat: ${s.products}<br>Terjual: ${s.sold}`;$('bar').style.width=[0,25,50,75,100][s.stage]+'%';[...$('tabs').children].forEach((e,i)=>e.classList.toggle('active',i===s.stage));}
+function say(t){$('feedback').textContent=t}
+function npc(n,t){$('npc').textContent=n;$('dialog').textContent=t}
+function world(title,objects){$('worldCaption').textContent=title;$('objects').innerHTML=objects.map(o=>`<div class="building" style="left:${o.x}%">${o.icon}<small>${o.label}</small></div>`).join('')}
+function move(d){if(d==='left')s.x=Math.max(1,s.x-5);if(d==='right')s.x=Math.min(88,s.x+5);if(d==='up')s.y=Math.min(18,s.y+3);if(d==='down')s.y=Math.max(0,s.y-3);$('avatar').style.left=s.x+'%';$('avatar').style.bottom=(27+s.y)+'%'}
+document.querySelectorAll('.move').forEach(b=>b.onclick=()=>move(b.dataset.dir));
+document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','w'].includes(k))move('up');if(['arrowdown','s'].includes(k))move('down');if(['arrowleft','a'].includes(k))move('left');if(['arrowright','d'].includes(k))move('right')});
+document.querySelectorAll('.char').forEach(b=>b.onclick=()=>{document.querySelectorAll('.char').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');s.char=b.dataset.char});
+$('begin').onclick=()=>{$('start').classList.add('hidden');$('game').classList.remove('hidden');$('avatar').textContent=s.char;producer();update()};
+function producer(){
+s.stage=1;s.x=10;s.y=0;world('🌾 AREA PERTANIAN & PABRIK',[{x:12,icon:'🌾',label:'LADANG'},{x:48,icon:'🏭',label:'PABRIK'},{x:82,icon:'🧺',label:'GUDANG'}]);$('mission').textContent='MISI 1: MENJADI PRODUSEN';$('stage').textContent='Tahap 1/4';npc('👨‍🌾 Pak Tani','Beli bahan baku, lalu olah menjadi roti. Modal awal Rp500. Satu roti membutuhkan 1 tepung, 1 gula, dan 1 telur.');
+$('activity').innerHTML=`<p class="muted">1. Beli bahan baku dari petani.</p><div class="grid"><button class="item buy" data-key="tepung" data-cost="50">🌾 Tepung<br><b>Rp50</b></button><button class="item buy" data-key="gula" data-cost="30">🍬 Gula<br><b>Rp30</b></button><button class="item buy" data-key="telur" data-cost="40">🥚 Telur<br><b>Rp40</b></button></div><p><b>2. Tentukan jumlah produksi (maksimal 5 roti)</b></p><input id="qty" type="range" min="1" max="5" value="1"><p class="muted" id="qtylabel">1 roti • Biaya bahan Rp120</p><div class="drop" id="drop" ondragover="event.preventDefault()">🏭 ZONA PRODUKSI<br>Seret ikon bahan ke sini atau gunakan inventaris di atas.</div><div class="row"><button id="produce">🍞 PRODUKSI ROTI</button><button id="nextdist" disabled>Lanjut ke Distribusi →</button></div>`;
+document.querySelectorAll('.buy').forEach(b=>{b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain',b.dataset.key);b.onclick=()=>{let c=+b.dataset.cost,k=b.dataset.key;if(s.money<c){say('Modal tidak cukup. Atur kembali pengeluaranmu.');return}s.money-=c;s.raw[k]++;s.score++;update();say('Berhasil membeli '+k+'. Bahan masuk ke inventaris.')}});
+$('drop').ondrop=e=>{e.preventDefault();say('Bahan '+e.dataTransfer.getData('text/plain')+' siap digunakan. Pastikan jumlahnya cukup di inventaris.')};
+$('qty').oninput=()=>{$('qtylabel').textContent=$('qty').value+' roti • Biaya bahan '+fmt(120*+$('qty').value)};
+$('produce').onclick=()=>{let q=+$('qty').value;if(['tepung','gula','telur'].some(k=>s.raw[k]<q)){say('Bahan belum cukup! Setiap roti membutuhkan satu tepung, satu gula, dan satu telur.');return}s.raw.tepung-=q;s.raw.gula-=q;s.raw.telur-=q;s.products+=q;s.made=true;s.score+=20;update();say(q+' roti berhasil diproduksi! Kamu mengolah bahan baku menjadi barang jadi.');$('produce').disabled=true;$('nextdist').disabled=false};
+$('nextdist').onclick=()=>{if(s.made)distributor()};update();
+}
+function distributor(){
+s.stage=2;s.x=10;s.y=0;world('🚚 JALUR DISTRIBUSI',[{x:12,icon:'🏭',label:'PABRIK'},{x:48,icon:'🚚',label:'KURIR'},{x:82,icon:'🏪',label:'PASAR'}]);$('mission').textContent='MISI 2: MENJADI DISTRIBUTOR';$('stage').textContent='Tahap 2/4';npc('🚚 Bu Sari','Pilih kendaraan dan jumlah roti. Perhatikan biaya transportasi agar barang sampai di pasar.');
+let amount=Math.min(s.products,5),cost=30,vehicle='motor';
+$('activity').innerHTML=`<p class="muted">Pilih kendaraan pengiriman.</p><div class="grid two"><button class="item selected" id="motor">🏍️ Motor<br>Biaya Rp30</button><button class="item" id="truck">🚚 Mobil bak<br>Biaya Rp60</button></div><p><b>Jumlah roti yang dikirim</b></p><div class="row"><button class="item" id="less">−</button><b id="amount">${amount}</b><button class="item" id="more">+</button></div><p class="muted" id="shipcost">Biaya pengiriman Rp30</p><div class="drop">🏭 PABRIK → 🚚 JALUR UTAMA → 🏪 PASAR<br><button class="item" id="route">Pilih jalur distribusi</button></div><div class="row"><button id="ship">🚚 KIRIM BARANG</button><button id="nextcons" disabled>Lanjut ke Konsumsi →</button></div>`;
+$('motor').onclick=()=>{vehicle='motor';cost=30;$('motor').classList.add('selected');$('truck').classList.remove('selected');$('shipcost').textContent='Biaya pengiriman Rp30'};
+$('truck').onclick=()=>{vehicle='truck';cost=60;$('truck').classList.add('selected');$('motor').classList.remove('selected');$('shipcost').textContent='Biaya pengiriman Rp60'};
+$('less').onclick=()=>{amount=Math.max(1,amount-1);$('amount').textContent=amount};$('more').onclick=()=>{amount=Math.min(s.products,amount+1);$('amount').textContent=amount};
+$('route').onclick=()=>say('Rute utama dipilih. Pastikan kendaraan dan biaya sudah sesuai.');
+$('ship').onclick=()=>{if(s.delivered)return say('Barang sudah dikirim.');if(!s.products||amount>s.products)return say('Stok produk tidak mencukupi.');if(s.money<cost)return say('Uang tidak cukup untuk biaya transportasi. Coba kendaraan lebih ekonomis.');s.money-=cost;s.products-=amount;s.shipped+=amount;s.delivered=true;s.score+=25;update();$('ship').disabled=true;$('nextcons').disabled=false;say(amount+' roti berhasil sampai di pasar! Distribusi menghubungkan produsen dengan pedagang.')};
+$('nextcons').onclick=()=>{if(s.delivered)consumer()};update();
+}
+function consumer(){
+s.stage=3;s.x=10;s.y=0;world('🛒 SUPERMARKET DESA',[{x:12,icon:'🍞',label:'TOKO ROTI'},{x:47,icon:'🥛',label:'MINUMAN'},{x:82,icon:'🛒',label:'KASIR'}]);$('mission').textContent='MISI 3: MENJADI KONSUMEN';$('stage').textContent='Tahap 3/4';npc('🧑‍💼 Penjaga Toko','Kamu memiliki anggaran Rp200. Pilih barang sesuai kebutuhan, bandingkan harga, lalu bayar di kasir.');
+let budget=200,cart=[];let goods=[{id:'roti',name:'Roti',icon:'🍞',price:40,stock:s.shipped},{id:'susu',name:'Susu',icon:'🥛',price:30,stock:99},{id:'apel',name:'Apel',icon:'🍎',price:20,stock:99},{id:'cokelat',name:'Cokelat',icon:'🍫',price:60,stock:99}];
+$('activity').innerHTML=`<p class="muted">Anggaran belanja: Rp200. Klik barang untuk memasukkannya ke keranjang.</p><div class="grid two">${goods.map(g=>`<button class="item" data-good="${g.id}"><span class="big">${g.icon}</span><br><b>${g.name}</b><br>${fmt(g.price)}</button>`).join('')}</div><div class="panel"><b>🧺 KERANJANG BELANJA</b><div id="cartlist" class="muted">Keranjang masih kosong.</div><b>Total: <span id="total">Rp0</span></b><p class="muted" id="remaining">Sisa anggaran Rp200</p></div><div class="row"><button id="pay">💳 BAYAR DI KASIR</button><button id="nextfinal" disabled>Lanjut ke Misi Akhir →</button></div>`;
+function draw(){let total=cart.reduce((a,g)=>a+g.price*g.qty,0);$('cartlist').innerHTML=cart.length?cart.map(g=>`${g.icon} ${g.name} × ${g.qty} = ${fmt(g.price*g.qty)}`).join('<br>'):'Keranjang masih kosong.';$('total').textContent=fmt(total);$('remaining').textContent='Sisa anggaran '+fmt(budget-total)}
+document.querySelectorAll('[data-good]').forEach(b=>b.onclick=()=>{let g=goods.find(x=>x.id===b.dataset.good),old=cart.find(x=>x.id===g.id),total=cart.reduce((a,x)=>a+x.price*x.qty,0);if(old&&old.qty>=g.stock)return say('Stok produk tidak mencukupi.');if(g.id==='roti'&&g.stock===0)return say('Stok roti dari distributor habis.');if(total+g.price>budget)return say('Anggaran tidak cukup. Bandingkan harga atau pilih barang lain.');if(old)old.qty++;else cart.push({...g,qty:1});draw();say(g.name+' ditambahkan ke keranjang. Pertimbangkan kebutuhan dan anggaranmu.')});
+$('pay').onclick=()=>{if(s.paid)return;if(!cart.length)return say('Keranjang masih kosong. Pilih barang terlebih dahulu.');let total=cart.reduce((a,g)=>a+g.price*g.qty,0);budget-=total;s.money+=budget;s.sold=cart.filter(g=>g.id==='roti').reduce((a,g)=>a+g.qty,0);s.paid=true;s.score+=25;update();draw();$('pay').disabled=true;$('nextfinal').disabled=false;say('Pembayaran berhasil! Total '+fmt(total)+'. Sisa uang '+fmt(budget)+'. Kamu telah melakukan konsumsi untuk memenuhi kebutuhan.')};
+$('nextfinal').onclick=()=>{if(s.paid)finalMission()};draw();update();
+}
+function finalMission(){
+s.stage=4;s.x=10;s.y=0;world('🌎 RANTAI KEGIATAN EKONOMI',[{x:7,icon:'🌾',label:'BAHAN BAKU'},{x:33,icon:'🏭',label:'PRODUKSI'},{x:60,icon:'🚚',label:'DISTRIBUSI'},{x:84,icon:'🛒',label:'KONSUMSI'}]);$('mission').textContent='MISI AKHIR: RANTAI KEGIATAN EKONOMI';$('stage').textContent='Tahap 4/4';npc('👩‍🏫 Guru Ekonomi','Amati perjalanan barang dari bahan baku hingga digunakan konsumen. Inilah hubungan produksi, distribusi, dan konsumsi.');
+$('activity').innerHTML=`<p class="center"><b>Ikuti perjalanan produk dari hulu ke hilir!</b></p><div class="grid" style="margin:14px 0"><div class="item">🌾<br>Bahan baku</div><div class="item">🏭<br>Produksi</div><div class="item">🚚<br>Distribusi</div></div><div class="item">🛒 Konsumsi</div><div class="meter" style="margin:14px 0"><span id="journey"></span></div><p id="journeytext" class="center muted">Barang siap melakukan perjalanan...</p><button id="journeybtn" style="width:100%">▶ MULAI PERJALANAN BARANG</button>`;
+let step=0;let messages=['🌾 Bahan baku tersedia dari sektor pertanian.','🏭 Produsen mengolah bahan baku menjadi roti.','🚚 Distributor mengirim roti menuju pasar.','🛒 Konsumen membeli dan menggunakan roti.'];
+$('journeybtn').onclick=()=>{step++;$('journey').style.width=(step*25)+'%';$('journeytext').textContent=messages[step-1];say(messages[step-1]);if(step===4){$('journeybtn').textContent='🏆 LIHAT HASIL PETUALANGAN';$('journeybtn').onclick=ending}};
+update();
+}
+function ending(){
+$('game').classList.add('hidden');$('ending').classList.remove('hidden');$('endscore').textContent=s.score;$('endmoney').textContent=fmt(s.money);$('endproducts').textContent=s.shipped+s.products;$('endsold').textContent=s.sold;$('endmsg').textContent=s.score>=65?'Luar biasa! Kamu berhasil mengelola kegiatan ekonomi dengan baik.':'Kamu telah menyelesaikan petualangan ekonomi. Terus tingkatkan kemampuan mengelola modal dan mengambil keputusan.';
+}
+$('restart').onclick=()=>{let c=s.char;s={money:500,score:0,char:c,x:10,y:0,stage:0,raw:{tepung:0,gula:0,telur:0},products:0,shipped:0,sold:0,made:false,delivered:false,paid:false};$('ending').classList.add('hidden');$('start').classList.remove('hidden');document.querySelectorAll('.char').forEach(b=>b.classList.toggle('selected',b.dataset.char===c));update()};
+})();
+</script>
+</body>
+</html>
